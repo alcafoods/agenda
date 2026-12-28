@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Agenda</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-visual">
+      <a class="brand brand-light" href="/" aria-label="Agenda, início">
+        <span class="brand-mark">a.</span><span>dia<span class="brand-soft">a</span>dia</span>
+      </a>
+      <div class="auth-story">
+        <span class="eyebrow">UM DIA DE CADA VEZ</span>
+        <h1>Seus dias,<br>do seu jeito.</h1>
+        <p>Deixe seus lembretes organizados e nunca mais esqueça o que é importante.</p>
+        <div class="story-card">
+          <div class="story-date"><span>QUARTA-FEIRA</span><strong>12</strong><span>AGOSTO</span></div>
+          <div class="story-lines"><b>Pequenos passos também contam.</b><span>Registre, planeje, respire.</span><i></i><i></i></div>
+          <span class="story-spark">✳</span>
+        </div>
+      </div>
+      <span class="auth-footnote">Seu espaço pessoal, sempre com você.</span>
+    </section>
+
+    <section class="auth-form-wrap">
+      <form id="auth-form" class="auth-form">
+        <div class="mobile-brand brand"><span class="brand-mark">a.</span><span>dia<span class="brand-soft">a</span>dia</span></div>
+        <span class="eyebrow" id="auth-eyebrow">BOM TER VOCÊ DE VOLTA</span>
+        <h2 id="auth-title">Que bom ter você aqui.</h2>
+        <p class="form-intro" id="auth-intro">Entre na sua conta para continuar sua história.</p>
+        <label id="name-field" class="field is-hidden">Como podemos chamar você?
+          <input name="name" autocomplete="name" maxlength="60" placeholder="Seu nome">
+        </label>
+        <label class="field">E-mail
+          <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="voce@email.com">
+        </label>
+        <label class="field">Senha
+          <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Pelo menos 8 caracteres">
+        </label>
+        <label id="remember-field" class="remember-row"><input type="checkbox" name="remember" checked><span class="checkmark"></span><span>Manter conectado</span></label>
+        <button class="button button-primary button-wide" id="auth-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        <p id="auth-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <p class="switch-auth"><span id="switch-copy">Ainda não tem uma conta?</span> <button id="switch-auth" class="text-button" type="button">Criar conta</button></p>
+        <p class="auth-privacy">Seus registros são privados e só você pode acessá-los.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-screen" class="app-shell is-hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Dia a dia, início"><span class="brand-mark">a.</span><span>dia<span class="brand-soft">a</span>dia</span></a>
+      <div class="sidebar-section-label">SEU ESPAÇO</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" id="nav-calendar" type="button"><span class="nav-icon">▦</span>Meu calendário</button>
+        <button class="nav-link" id="nav-today" type="button"><span class="nav-icon">◷</span>Hoje</button>
+        <button class="nav-link" id="nav-search" type="button"><span class="nav-icon">⌕</span>Buscar registros</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-heading"><span>Minhas etiquetas</span><button id="add-category-shortcut" class="icon-button tiny" type="button" aria-label="Adicionar etiqueta">+</button></div>
+      <div id="sidebar-categories" class="category-list"></div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-spark">✳</span><p>Um momento para você.<br><b>Seu espaço, seu ritmo.</b></p></div>
+        <button id="settings-open" class="profile-button" type="button">
+          <span id="avatar" class="avatar">A</span><span class="profile-copy"><b id="profile-name">Minha conta</b><small>Personalizar espaço</small></span><span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span id="diary-title">Meu diário</span><span class="breadcrumb-slash">/</span><span id="topbar-date"></span></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span>⌕</span><input id="global-search" type="search" placeholder="Buscar em seus registros..." aria-label="Buscar em seus registros"><kbd>⌘ K</kbd></label>
+          <button id="top-settings" class="top-icon" type="button" aria-label="Personalizar">⚙</button>
+          <span id="top-avatar" class="avatar avatar-small">A</span>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div><span class="eyebrow" id="today-label">SEU TEMPO, SUAS HISTÓRIAS</span><h1 id="greeting">Bom dia, por aqui?</h1><p>Deixe seus lembretes organizados e nunca mais esqueça o que é importante.</p></div>
+          <button id="new-note" class="button button-primary"><span class="plus">+</span> Novo registro</button>
+        </section>
+
+        <section id="search-results" class="search-results is-hidden">
+          <div class="section-title-row"><div><span class="eyebrow">SEUS MOMENTOS</span><h2>Resultados da busca</h2></div><button id="clear-search" class="button button-quiet" type="button">Voltar ao calendário</button></div>
+          <div class="search-filters">
+            <label>De <input id="filter-from" type="date"></label><label>Até <input id="filter-to" type="date"></label>
+            <label>Etiqueta <select id="filter-category"><option value="">Todas</option></select></label>
+            <label>Status <select id="filter-status"><option value="">Todos</option><option value="pending">Pendente</option><option value="completed">Concluído</option><option value="done">Feito / lembrança</option></select></label>
+          </div>
+          <div id="search-list" class="search-list"></div>
+        </section>
+
+        <div id="calendar-layout" class="dashboard-grid">
+          <section class="calendar-card surface">
+            <div class="calendar-toolbar">
+              <div><span class="eyebrow">SEU MÊS EM UM OLHAR</span><div class="month-title"><h2 id="month-title"></h2><span id="year-title"></span></div></div>
+              <div class="calendar-controls"><button id="prev-month" class="icon-button" type="button" aria-label="Mês anterior">‹</button><button id="go-today" class="button button-quiet today-button" type="button">Hoje</button><button id="next-month" class="icon-button" type="button" aria-label="Próximo mês">›</button></div>
+            </div>
+            <div class="calendar-weekdays" id="calendar-weekdays"></div>
+            <div class="calendar-days" id="calendar-days" role="grid" aria-label="Calendário do mês"></div>
+            <div class="calendar-legend"><span><i class="legend-dot today-dot"></i>Hoje</span><span><i class="legend-dot note-dot"></i>Com registros</span><span class="legend-tip">Clique em um dia para ver os detalhes</span></div>
+          </section>
+
+          <aside class="day-panel">
+            <section class="day-card surface">
+              <div class="day-card-head"><div><span class="eyebrow" id="selected-weekday"></span><h2 id="selected-day-label"></h2></div><button id="day-add" class="icon-button add-day-button" type="button" aria-label="Adicionar registro neste dia">+</button></div>
+              <div class="day-summary"><span id="selected-summary">Seus planos e lembranças para este dia.</span><span id="day-count" class="count-pill">0</span></div>
+              <div id="selected-notes" class="note-list"></div>
+              <button id="day-add-wide" class="add-note-link" type="button"><span>+</span> Adicionar registro</button>
+            </section>
+
+            <section class="quick-card surface">
+              <div class="section-title-row compact"><div><span class="eyebrow">UM PASSO ADIANTE</span><h3>Vem por aí</h3></div><span class="mini-icon">↗</span></div>
+              <div id="upcoming-list" class="quick-list"></div>
+              <button id="show-upcoming" class="quiet-link" type="button">Ver próximos registros <span>→</span></button>
+            </section>
+          </aside>
+        </div>
+
+        <section class="history-section">
+          <div class="section-title-row"><div><span class="eyebrow">OLHANDO PARA TRÁS</span><h2>Últimos dias</h2></div><button id="show-history" class="quiet-link" type="button">Ver histórico completo <span>→</span></button></div>
+          <div id="history-list" class="history-grid"></div>
+        </section>
+        <footer class="page-footer"><span>Feito para acompanhar o seu ritmo.</span><span>✳</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="note-dialog" class="modal">
+    <form id="note-form" class="modal-card">
+      <div class="modal-heading"><div><span class="eyebrow">UM NOVO MOMENTO</span><h2 id="note-modal-title">Novo registro</h2></div><button class="icon-button modal-close" type="button" data-close="note-dialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" name="id">
+      <label class="field">Título <span class="required">*</span><input name="title" required maxlength="140" placeholder="O que está na sua cabeça?"></label>
+      <label class="field">Descrição<textarea name="content" rows="4" maxlength="12000" placeholder="Anote os detalhes, uma ideia ou como foi o seu dia..."></textarea></label>
+      <div class="form-row">
+        <label class="field">Data<input name="reference_date" type="date" required></label>
+        <label class="field">Horário <span class="optional">(opcional)</span><input name="time" type="time"></label>
+      </div>
+      <div class="form-row">
+        <label class="field">Etiqueta<select name="category_id"></select></label>
+        <label class="field">Status<select name="status"><option value="pending">Pendente</option><option value="completed">Concluído</option><option value="done">Feito / lembrança</option></select></label>
+      </div>
+      <p class="modal-feedback feedback" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button id="delete-note" class="button button-danger is-hidden" type="button">Excluir</button><span class="action-spacer"></span><button class="button button-quiet" type="button" data-close="note-dialog">Cancelar</button><button class="button button-primary" type="submit">Salvar registro</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal">
+    <form id="settings-form" class="modal-card settings-card">
+      <div class="modal-heading"><div><span class="eyebrow">DO SEU JEITO</span><h2>Personalizar espaço</h2></div><button class="icon-button modal-close" type="button" data-close="settings-dialog" aria-label="Fechar">×</button></div>
+      <div class="settings-tabs"><button type="button" class="settings-tab active" data-tab="preferences">Preferências</button><button type="button" class="settings-tab" data-tab="categories">Etiquetas</button></div>
+      <div id="preferences-tab">
+        <div class="form-row"><label class="field">Como quer ser chamado?<input name="name" required maxlength="60"></label><label class="field">Título do diário<input name="diary_title" required maxlength="60"></label></div>
+        <label class="field">Tema
+          <select name="theme"><option value="light">Claro</option><option value="dark">Escuro</option><option value="auto">Automático</option></select>
+        </label>
+        <fieldset class="accent-field"><legend class="field-legend">Cor de destaque</legend><div class="accent-options">
+          <label><input type="radio" name="accent" value="blue"><i class="accent-swatch accent-blue"></i><span>Azul</span></label>
+          <label><input type="radio" name="accent" value="green"><i class="accent-swatch accent-green"></i><span>Verde</span></label>
+          <label><input type="radio" name="accent" value="violet"><i class="accent-swatch accent-violet"></i><span>Roxo</span></label>
+          <label><input type="radio" name="accent" value="amber"><i class="accent-swatch accent-amber"></i><span>Âmbar</span></label>
+          <label><input type="radio" name="accent" value="rose"><i class="accent-swatch accent-rose"></i><span>Rosa</span></label>
+        </div></fieldset>
+        <div class="form-row">
+          <label class="field">Semana começa<select name="week_start"><option value="0">Domingo</option><option value="1">Segunda-feira</option></select></label>
+          <label class="field">Formato de data<select name="date_format"><option value="dd/mm/yyyy">DD/MM/AAAA</option><option value="mm/dd/yyyy">MM/DD/AAAA</option><option value="yyyy-mm-dd">AAAA-MM-DD</option></select></label>
+        </div>
+        <label class="field">Formato de hora<select name="time_format"><option value="24h">24 horas</option><option value="12h">12 horas</option></select></label>
+        <button id="logout" class="button button-quiet logout-button" type="button">Sair da conta <span>→</span></button>
+      </div>
+      <div id="categories-tab" class="is-hidden">
+        <div id="category-editor-list" class="category-editor-list"></div>
+        <div class="new-category-row"><input id="new-category-name" maxlength="30" placeholder="Nome da etiqueta" aria-label="Nome da nova etiqueta"><input id="new-category-color" type="color" value="#6487f5" aria-label="Cor da nova etiqueta"><button id="create-category" class="button button-primary" type="button">Adicionar</button></div>
+      </div>
+      <p class="modal-feedback feedback" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><span class="action-spacer"></span><button class="button button-quiet" type="button" data-close="settings-dialog">Fechar</button><button id="save-settings" class="button button-primary" type="submit">Salvar preferências</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

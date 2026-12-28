@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  agenda:
+    build: .
+    container_name: agenda-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=sua-chave-secreta-super-segura-aqui-troque-em-producao
+      - DATABASE_PATH=/app/instance/agenda.sqlite3
+      - COOKIE_SECURE=false
+    volumes:
+      - agenda_data:/app/instance
+
+volumes:
+  agenda_data:
+    driver: local
